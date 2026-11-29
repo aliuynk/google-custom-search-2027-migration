@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aliuynk.github.io/google-custom-search-2027-migration/sitemap.xml

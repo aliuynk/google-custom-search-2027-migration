@@ -1,0 +1,4 @@
+# CSE-Rescue 2027
+- Alternatives Benchmark: https://aliuynk.github.io/google-custom-search-2027-migration/alternatives-benchmark.html
+- Scanner: https://aliuynk.github.io/google-custom-search-2027-migration/
+- Drop-In Kit ($29): https://tomris.gumroad.com/l/mnbuas

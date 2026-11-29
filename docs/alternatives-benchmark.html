@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Google Custom Search JSON API Shutdown (Jan 1, 2027): Alternatives &amp; Drop-In Benchmark</title>
+  <meta name="description" content="Compare Serper, Brave Search, Tavily, SerpApi, and CSE-Rescue 2027 before googleapis.com/customsearch/v1 shuts down on January 1, 2027 (HTTP 410). Includes zero-install codebase scanner.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-l:#f8fafc; --bg-d:#0b1120; --surf-l:#ffffff; --surf-d:#131c31;
+      --fg-l:#0f172a; --fg-d:#f8fafc; --muted-l:#475569; --muted-d:#94a3b8;
+      --border-l:#cbd5e1; --border-d:#283548; --accent-l:#2563eb; --accent-d:#60a5fa;
+      --safe-l:#047857; --safe-d:#34d399;
+      --bg:var(--bg-l); --surf:var(--surf-l); --fg:var(--fg-l); --muted:var(--muted-l); --border:var(--border-l); --accent:var(--accent-l); --safe:var(--safe-l);
+      @media (prefers-color-scheme: dark) { --bg:var(--bg-d); --surf:var(--surf-d); --fg:var(--fg-d); --muted:var(--muted-d); --border:var(--border-d); --accent:var(--accent-d); --safe:var(--safe-d); }
+      @supports (color: light-dark(white, black)) {
+        --bg:light-dark(var(--bg-l), var(--bg-d)); --surf:light-dark(var(--surf-l), var(--surf-d));
+        --fg:light-dark(var(--fg-l), var(--fg-d)); --muted:light-dark(var(--muted-l), var(--muted-d));
+        --border:light-dark(var(--border-l), var(--border-d)); --accent:light-dark(var(--accent-l), var(--accent-d));
+        --safe:light-dark(var(--safe-l), var(--safe-d));
+      }
+      accent-color: var(--accent);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; padding:40px 20px 64px; line-height:1.6; }
+    .wrap { max-inline-size: 960px; margin-inline: auto; }
+    h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0 0 12px; }
+    .lead { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+    .btn { display:inline-block; padding:10px 16px; border-radius:9px; font-weight:700; text-decoration:none; font-size:14px; }
+    .btn-primary { background:#2563eb; color:#fff; }
+    .btn-outline { border:1px solid var(--border); color:var(--fg); }
+    .cta { display:flex; gap:10px; flex-wrap:wrap; margin-block-end:28px; }
+    .panel { background:var(--surf); border:1px solid var(--border); border-radius:14px; padding:22px; margin-block-end:22px; }
+    .table-wrapper { overflow:auto; max-inline-size:100%; max-block-size:480px; container-type:inline-size; border:1px solid var(--border); border-radius:10px; }
+    table { inline-size:100%; border-collapse:separate; border-spacing:0; font-size:14px; --label-2:"Cost / 1k"; --label-3:"CSE JSON Compatible"; --label-4:"Migration Effort"; --label-5:"Best Fit"; }
+    caption { text-align:start; padding:10px 14px; font-weight:700; color:var(--muted); border-block-end:1px solid var(--border); }
+    thead { position:sticky; inset-block-start:0; z-index:2; background:var(--surf); }
+    th, td { padding:10px 14px; text-align:start; border-block-end:1px solid var(--border); white-space:nowrap; }
+    tbody th { position:sticky; inset-inline-start:0; z-index:1; background:var(--surf); }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display:block; white-space:normal; }
+      thead { display:none; }
+      tr { margin-block-end:12px; border:1px solid var(--border); border-radius:8px; }
+      tbody th { position:sticky; inset-block-start:0; z-index:2; background:var(--bg); }
+      td:nth-child(2)::before { content:var(--label-2) ": "; font-weight:700; }
+      td:nth-child(3)::before { content:var(--label-3) ": "; font-weight:700; }
+      td:nth-child(4)::before { content:var(--label-4) ": "; font-weight:700; }
+      td:nth-child(5)::before { content:var(--label-5) ": "; font-weight:700; }
+    }
+    .copyable { display:flex; align-items:flex-start; gap:8px; }
+    .copyable pre { flex:1; margin:0; padding:12px 44px 12px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); overflow-x:auto; font-size:13px; }
+    .copyable .copy { flex:none; order:1; position:relative; }
+    .copy-button { min-inline-size:28px; min-block-size:28px; border-radius:7px; border:1px solid var(--border); background:var(--surf); color:var(--fg); cursor:pointer; }
+    .copy-button .icon::before { content:"\2398"; }
+    .copy-button[data-copied] .icon::before { content:"\2713"; color:var(--safe); }
+    .copy-button[data-failed] .icon::before { content:"!"; }
+    .copy .tip { position:absolute; inset-block-end:calc(100% + 4px); inset-inline-end:0; background:var(--fg); color:var(--bg); padding:2px 7px; border-radius:5px; font-size:11px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .15s; white-space:nowrap; }
+    .copy-button[data-copied] + .tip, .copy-button[data-failed] + .tip { opacity:1; }
+    @media (hover: hover) {
+      .copyable { display:block; position:relative; }
+      .copyable .copy { position:absolute; inset-block-start:8px; inset-inline-end:8px; }
+      .copyable .copy-button { opacity:0.4; transition:opacity .15s; }
+      .copyable:hover .copy-button, .copyable:focus-within .copy-button, .copyable .copy-button:focus-visible, .copyable .copy-button[data-copied], .copyable .copy-button[data-failed] { opacity:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Google Custom Search JSON API Shutdown (Jan 1, 2027): Alternatives Benchmark</h1>
+    <p class="lead">On January 1, 2027, <code>https://www.googleapis.com/customsearch/v1</code> begins returning <code>HTTP 410 Gone</code>. Compare raw replacement APIs against a 1-line schema-compatible drop-in proxy.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://tomris.gumroad.com/l/mnbuas" target="_blank" rel="noopener noreferrer">Get CSE-Rescue 2027 Drop-In Kit ($29 Once)</a>
+      <a class="btn btn-outline" href="./">Open Interactive Repo Scanner</a>
+    </div>
+
+    <div class="panel">
+      <div tabindex="0" role="region" aria-labelledby="cse-bench-caption" class="table-wrapper">
+        <table>
+          <caption id="cse-bench-caption">2027 Google Custom Search Replacement Comparison Matrix</caption>
+          <thead>
+            <tr><th>Option</th><th>Est. Cost / 1k</th><th>CSE JSON Compatible</th><th>Migration Effort</th><th>Best Fit</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Google CSE v1 (Legacy)</th><td>$5.00</td><td>Native (Retiring)</td><td>Fails Jan 1, 2027</td><td>Disabled on Jan 1, 2027</td></tr>
+            <tr><th>CSE-Rescue 2027 Proxy ($29 Kit)</th><td>~$0.40–$1.00</td><td>Yes (items[], nextPage)</td><td>1 env var / base URL swap</td><td>Zero downstream rewrite</td></tr>
+            <tr><th>Serper.dev Direct</th><td>$0.30–$1.00</td><td>No (organic[] schema)</td><td>Rewrite parser &amp; pagination</td><td>Greenfield TypeScript/Go</td></tr>
+            <tr><th>Brave Search API</th><td>$3.00–$5.00</td><td>No (web.results[] schema)</td><td>Rewrite parser &amp; params</td><td>Independent non-Google index</td></tr>
+            <tr><th>Tavily Search API</th><td>$5.00–$8.00</td><td>No (RAG snippets schema)</td><td>Rewrite client &amp; billing</td><td>LLM summarization only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Scan Any Repository in 5 Seconds (Zero Install)</h2>
+      <p>Run our MIT open-source scanner directly via GitHub to detect hardcoded <code>customsearch/v1</code> URLs, Python <code>googleapiclient</code> builds, and Node SDK calls:</p>
+      <div class="copyable">
+        <span class="copy">
+          <button type="button" class="copy-button" command="--copy" commandfor="cmd-scan-cse" aria-label="Copy npx scan-cse command"><span class="icon" aria-hidden="true"></span></button>
+          <span class="tip" role="status"></span>
+        </span>
+        <pre tabindex="0"><code id="cmd-scan-cse">npx -y github:aliuynk/google-custom-search-2027-migration .</code></pre>
+      </div>
+    </div>
+  </div>
+  <script>
+    const timers = new WeakMap(); let lastMsg = '';
+    function reportCopy(btn, ok) {
+      const tip = btn.nextElementSibling; clearTimeout(timers.get(btn));
+      btn.removeAttribute('data-copied'); btn.removeAttribute('data-failed');
+      let msg = ok ? 'Copied' : 'Copy failed'; if (msg === lastMsg) msg += '\u00A0'; lastMsg = msg;
+      tip.textContent = ''; void btn.offsetWidth; btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => { tip.textContent = msg; });
+      timers.set(btn, setTimeout(() => { btn.removeAttribute('data-copied'); btn.removeAttribute('data-failed'); tip.textContent = ''; }, 2000));
+    }
+    async function copyTarget(btn, target) {
+      try { await navigator.clipboard.writeText(target.innerText.trim()); reportCopy(btn, true); }
+      catch { reportCopy(btn, false); }
+    }
+    document.addEventListener('command', (e) => { if (e.command.startsWith('--copy') && e.target) copyTarget(e.source, e.target); }, true);
+    if (!('CommandEvent' in window)) {
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented) return;
+        const btn = e.target.closest('button[command^="--copy"]');
+        if (!btn) return;
+        const t = document.getElementById(btn.getAttribute('commandfor'));
+        if (t) copyTarget(btn, t);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "google-custom-search-2027-migration",
+  "version": "1.0.0",
+  "description": "Free static codebase scanner for Google Custom Search JSON API (customsearch/v1) Jan 1, 2027 shutdown endpoints and SDK calls.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "scan-cse": "./free-scanner/scan-cse.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aliuynk/google-custom-search-2027-migration.git"
+  },
+  "homepage": "https://aliuynk.github.io/google-custom-search-2027-migration/",
+  "keywords": [
+    "google-custom-search",
+    "customsearch",
+    "deprecation",
+    "api-migration",
+    "serp"
+  ]
+}

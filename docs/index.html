@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Google Custom Search JSON API Shutdown (Jan 1, 2027) — Free Scanner &amp; Drop-In Fix</title>
+  <meta name="description" content="googleapis.com/customsearch/v1 shuts down permanently on January 1, 2027 (HTTP 410 Gone). Scan your codebase free, calculate 90% SERP cost savings, or deploy a 60-second drop-in replacement.">
+  <style>
+    :root {
+      --bg-l: #f8fafc; --bg-d: #090d16;
+      --surf-l: #ffffff; --surf-d: #111827;
+      --fg-l: #0f172a; --fg-d: #f8fafc;
+      --muted-l: #475569; --muted-d: #94a3b8;
+      --border-l: #cbd5e1; --border-d: #263143;
+      --accent-l: #d97706; --accent-d: #fbbf24;
+      --bg: var(--bg-l); --surf: var(--surf-l); --fg: var(--fg-l); --muted: var(--muted-l); --border: var(--border-l); --accent: var(--accent-l);
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-d); --surf: var(--surf-d); --fg: var(--fg-d); --muted: var(--muted-d); --border: var(--border-d); --accent: var(--accent-d);
+      }
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --surf: light-dark(var(--surf-l), var(--surf-d));
+        --fg: light-dark(var(--fg-l), var(--fg-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --border: light-dark(var(--border-l), var(--border-d));
+        --accent: light-dark(var(--accent-l), var(--accent-d));
+      }
+      color-scheme: light dark;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.6; padding: 44px 20px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .alert-pill { display: inline-block; padding: 6px 13px; border-radius: 999px; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; font-size: 12.5px; font-weight: 800; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 14px 0 12px; letter-spacing: -0.02em; }
+    p.lead { font-size: 18px; color: var(--muted); max-width: 740px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 34px; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px; border: none; cursor: pointer; }
+    .btn-primary { background: #f59e0b; color: #0f172a; }
+    .btn-outline { border: 1px solid var(--border); background: var(--surf); color: var(--fg); }
+    .box { background: var(--surf); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin-bottom: 26px; }
+    textarea, input[type="number"] { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+    .out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .stat { padding: 14px; border-radius: 11px; background: var(--bg); border: 1px solid var(--border); }
+    .stat b { display: block; font-size: 22px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--surf); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h2 { margin-top: 0; font-size: 17px; color: var(--accent); }
+    pre { background: #0f172a; color: #e2e8f0; padding: 13px; border-radius: 10px; overflow-x: auto; font-size: 12.5px; }
+    footer { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+    footer a { color: var(--accent); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CSE-Rescue 2027 — Google Custom Search JSON API Drop-In Replacement Kit",
+  "operatingSystem": "Cloudflare Workers, WordPress, Python, Node.js",
+  "applicationCategory": "DeveloperApplication",
+  "url": "https://aliuynk.github.io/google-custom-search-2027-migration/",
+  "offers": {
+    "@type": "Offer",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "url": "https://tomris.gumroad.com/l/mnbuas"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <span class="alert-pill" id="countdownPill">⚠ GOOGLE CUSTOM SEARCH JSON API SUNSET: JANUARY 1, 2027 (HTTP 410 GONE)</span>
+    <h1>Keep Your <code>customsearch/v1</code> Integrations Alive — Zero Code Rewrite</h1>
+    <p class="lead">
+      Google closed Custom Search JSON API to new projects in 2026 and permanently shuts down <code>googleapis.com/customsearch/v1</code> on <strong>January 1, 2027</strong>. Scan your repository for free or deploy our 60-second drop-in kit (Cloudflare Worker, WordPress MU-Plugin, Python SDK Shim, Node Proxy) and cut search API bills by 90%.
+    </p>
+    <div class="cta-row">
+      <a id="buyKitLink" class="btn btn-primary" href="https://tomris.gumroad.com/l/mnbuas" target="_blank" rel="noopener noreferrer">Get Full Multi-Runtime Drop-In Kit — $29 Once</a>
+      <a class="btn btn-outline" href="https://github.com/aliuynk/google-custom-search-2027-migration" target="_blank" rel="noopener noreferrer">Free Open-Source CLI Scanner</a>
+    </div>
+
+    <section class="box">
+      <h2 style="margin:0 0 6px">Free Instant <code>customsearch/v1</code> Request &amp; Cost Savings Analyzer</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Paste a legacy Google CSE URL or code snippet + monthly query volume to verify drop-in parameter coverage &amp; savings:</p>
+      <textarea id="cseInput" rows="3">https://www.googleapis.com/customsearch/v1?key=AIzaSyDemo&cx=017576662512468239146&q=enterprise+pricing&siteSearch=docs.example.com&fileType=pdf&dateRestrict=m3&start=11</textarea>
+      <div style="margin-top:12px;max-width:280px">
+        <label for="monthlyQueries" style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">Monthly Search Queries</label>
+        <input id="monthlyQueries" type="number" min="1000" step="1000" value="100000">
+      </div>
+      <div class="out-grid">
+        <div class="stat"><span style="font-size:12px;color:var(--muted)">Detected Parameters</span><b id="paramOut">--</b></div>
+        <div class="stat"><span style="font-size:12px;color:var(--muted)">Legacy Google Cost ($5/1k)</span><b id="googleCostOut">$500/mo</b></div>
+        <div class="stat"><span style="font-size:12px;color:var(--muted)">Drop-In Serper Cost ($0.30/1k)</span><b id="serperCostOut">$30/mo (94% less)</b></div>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2 style="margin:0 0 8px">Run Free Local Codebase Audit (Zero Dependencies)</h2>
+      <pre>npx degit aliuynk/google-custom-search-2027-migration/scan-cse.mjs scan-cse.mjs &amp;&amp; node scan-cse.mjs ./your-repo</pre>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Cloudflare Worker + Edge Cache</h2>
+        <p>Zero-server proxy handling <code>siteSearch</code>, <code>fileType</code>, <code>dateRestrict</code>, <code>start</code> pagination, image search, and &gt;50-domain <code>cx</code> maps with multi-provider failover.</p>
+      </div>
+      <div class="card">
+        <h2>WordPress 1-File MU-Plugin</h2>
+        <p>Drop into <code>wp-content/mu-plugins/</code> to rescue abandoned WordPress themes and search plugins via <code>pre_http_request</code> without touching plugin code.</p>
+      </div>
+      <div class="card">
+        <h2>Python SDK &amp; Node.js Shim</h2>
+        <p>Swap one import line for <code>googleapiclient.discovery.build('customsearch', 'v1')</code> or mount the standalone Node proxy in 60 seconds.</p>
+      </div>
+    </div>
+
+    <footer>
+      Support: <a href="mailto:ali.uyanik6@gmail.com">ali.uyanik6@gmail.com</a> • Also see: <a href="https://aliuynk.github.io/promptshield/">PromptShield</a> &amp; <a href="https://aliuynk.github.io/accessiaudit/">AccessiAudit</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const days = Math.max(0, Math.ceil((Date.parse('2027-01-01T00:00:00Z') - Date.now()) / 86400000));
+      document.getElementById('countdownPill').textContent =
+        `⚠ GOOGLE CUSTOM SEARCH JSON API SHUTDOWN IN ${days} DAYS (JAN 1, 2027 — HTTP 410)`;
+
+      function analyze() {
+        const txt = document.getElementById('cseInput').value;
+        const found = ['cx', 'q', 'siteSearch', 'fileType', 'dateRestrict', 'exactTerms', 'excludeTerms', 'orTerms', 'searchType', 'start', 'num']
+          .filter((p) => new RegExp('\\b' + p + '\\b').test(txt));
+        document.getElementById('paramOut').textContent = found.length ? found.join(', ') : 'None yet';
+
+        const vol = Math.max(0, Number(document.getElementById('monthlyQueries').value) || 0);
+        const gCost = (vol / 1000) * 5;
+        const sCost = (vol / 1000) * 0.3;
+        document.getElementById('googleCostOut').textContent = `$${gCost.toLocaleString('en-US', { maximumFractionDigits: 0 })}/mo`;
+        document.getElementById('serperCostOut').textContent = `$${sCost.toLocaleString('en-US', { maximumFractionDigits: 0 })}/mo (-94%)`;
+      }
+      document.getElementById('cseInput').addEventListener('input', analyze);
+      document.getElementById('monthlyQueries').addEventListener('input', analyze);
+      analyze();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+name: "Google Custom Search 2027 Shutdown Scanner"
+description: "Scan repositories in CI for hardcoded googleapis.com/customsearch/v1 calls impacted by the Jan 1, 2027 HTTP 410 sunset."
+author: "Ali Uyanik"
+branding:
+  icon: "search"
+  color: "orange"
+inputs:
+  path:
+    description: "Directory or file path to scan"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Scan codebase for customsearch/v1 calls
+      shell: bash
+      run: node "${{ github.action_path }}/free-scanner/scan-cse.mjs" "${{ inputs.path }}"
