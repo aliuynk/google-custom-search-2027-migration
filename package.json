@@ -1,11 +1,12 @@
 {
   "name": "google-custom-search-2027-migration",
-  "version": "1.0.0",
-  "description": "Free static codebase scanner for Google Custom Search JSON API (customsearch/v1) Jan 1, 2027 shutdown endpoints and SDK calls.",
+  "version": "1.0.1",
+  "description": "Free static codebase scanner and MCP server for Google Custom Search JSON API (customsearch/v1) Jan 1, 2027 shutdown endpoints.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "scan-cse": "./free-scanner/scan-cse.mjs"
+    "scan-cse": "./free-scanner/scan-cse.mjs",
+    "customsearch-migration-mcp": "./mcp-server.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
